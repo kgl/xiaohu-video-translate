@@ -1,6 +1,6 @@
 {
   "name": "xiaohu-subtitle-polish",
   "version": "1.0.0",
-  "description": "字幕翻译与润色工具：将 ASR 转写或外语字幕翻译润色为高质量简体中文字幕，修正识别错误、优化断句、严格对齐时间戳、生成中英双语 ASS。",
+  "description": "字幕翻譯與潤色工具：將 ASR 轉寫或外語字幕翻譯潤色為高質量簡體中文字幕，修正識別錯誤、最佳化斷句、嚴格對齊時間戳、生成中英雙語 ASS。",
   "contextFileName": "SKILL.md"
 }

@@ -1,159 +1,159 @@
 # xiaohu-video-translate
 
-> 一句话把外语视频变成**带中文字幕的视频 + 中文文稿**。下载、转写、翻译、润色、烧录，一条龙跑完，全程本地，转写不花一分钱 API 费。
+> 一句話把外語影片變成**帶中文字幕的影片 + 中文文稿**。下載、轉寫、翻譯、潤色、燒錄，一條龍跑完，全程本地，轉寫不花一分錢 API 費。
 > One sentence turns a foreign-language video into a **Chinese-subtitled video + a clean transcript**. Download → transcribe → translate → polish → burn-in, end to end, all local, zero transcription API cost.
 
-**语言 / Language:** [中文](#中文) ｜ [English](#english)
+**語言 / Language:** [中文](#中文) ｜ [English](#english)
 
-这是一套 AI 编程命令行工具用的**技能（Skills）**。它本质是「脚本 + 一份说明书」，**不绑死任何一家**：[Claude Code](https://claude.com/claude-code)、OpenClaw（小龙虾）、Gemini CLI、Codex 都能用。装好后你不用记任何命令，直接说一句「把这个链接翻译成中文字幕视频」，剩下的它全自动做完。
+這是一套 AI 程式設計命令列工具用的**技能（Skills）**。它本質是「指令碼 + 一份說明書」，**不綁死任何一家**：[Claude Code](https://claude.com/claude-code)、OpenClaw（小龍蝦）、Gemini CLI、Codex 都能用。裝好後你不用記任何命令，直接說一句「把這個連結翻譯成中文字幕影片」，剩下的它全自動做完。
 
 ---
 
 ## 中文
 
-### 一条龙工作流
+### 一條龍工作流
 
-它把原本要开四五个软件、来回折腾一两个小时的活，串成一条全自动流水线：
+它把原本要開四五個軟體、來回折騰一兩個小時的活，串成一條全自動流水線：
 
 ```
-视频链接/本地文件
+影片連結/本地檔案
       │
       ▼
-  ① 下载  ──►  ② 提取音频 + Whisper 转写  ──►  ③ 翻译  ──►  ④ 润色  ──►  ⑤ 烧录字幕
-      │                  （词级时间戳）          （任意外语→中文）  （断句/去标点/对轴）      │
+  ① 下載  ──►  ② 提取音訊 + Whisper 轉寫  ──►  ③ 翻譯  ──►  ④ 潤色  ──►  ⑤ 燒錄字幕
+      │                  （詞級時間戳）          （任意外語→中文）  （斷句/去標點/對軸）      │
       │                                                                                ▼
-      └──────────────────────────────────────────────►  带中文字幕的视频 + Markdown 文稿
+      └──────────────────────────────────────────────►  帶中文字幕的影片 + Markdown 文稿
 ```
 
-你只管说一句话，五步它自己走完。中间任何一步要调整（双语、不要水印、快速模式），对它说就行。
+你只管說一句話，五步它自己走完。中間任何一步要調整（雙語、不要水印、快速模式），對它說就行。
 
-### 支持多语种
+### 支援多語種
 
-不挑语言。**英语、日语、韩语、法语、西班牙语……只要 Whisper 听得懂的，都能转成中文字幕。** Whisper 自动识别原语种，翻译环节把任意外语翻成中文。中文视频则只做转写和文稿，不走翻译。
+不挑語言。**英語、日語、韓語、法語、西班牙語……只要 Whisper 聽得懂的，都能轉成中文字幕。** Whisper 自動識別原語種，翻譯環節把任意外語翻成中文。中文影片則只做轉寫和文稿，不走翻譯。
 
-### 字幕两种选
+### 字幕兩種選
 
-- **纯中文**：画面干净
-- **中英双语**：中文大、英文小，主次分明（用真正的 ASS 字幕做字号反差，SRT 做不到这个），适合顺便练听力
+- **純中文**：畫面乾淨
+- **中英雙語**：中文大、英文小，主次分明（用真正的 ASS 字幕做字號反差，SRT 做不到這個），適合順便練聽力
 
-### 为什么用它
+### 為什麼用它
 
-- **本地、免费、能离线**：转写用 [Whisper](https://github.com/openai/whisper)（苹果芯片走 MLX + Metal GPU 加速），在你电脑里完成，不上传、不收费。翻译复用你已经在用的 AI，不用再单独买翻译 API。
-- **时间戳是真的准**：拿词级时间戳按「句子 + 停顿」切分，字幕不会跑在说话人前面，也不会半句甩到下一条。
-- **字幕是给人看的**，不是机翻直出：自动纠正转写听错的专有名词（Claude 常被听成 cloud、MCP 被听成 NCP），按语义断句，术语保留英文。
-- **烧字幕 + 水印一次编码完成**，不掉画质。
+- **本地、免費、能離線**：轉寫用 [Whisper](https://github.com/openai/whisper)（蘋果晶片走 MLX + Metal GPU 加速），在你電腦裡完成，不上傳、不收費。翻譯複用你已經在用的 AI，不用再單獨買翻譯 API。
+- **時間戳是真的準**：拿詞級時間戳按「句子 + 停頓」切分，字幕不會跑在說話人前面，也不會半句甩到下一條。
+- **字幕是給人看的**，不是機翻直出：自動糾正轉寫聽錯的專有名詞（Claude 常被聽成 cloud、MCP 被聽成 NCP），按語義斷句，術語保留英文。
+- **燒字幕 + 水印一次編碼完成**，不掉畫質。
 
-### 它其实是三个技能
+### 它其實是三個技能
 
-| 技能 | 职责 |
+| 技能 | 職責 |
 |------|------|
-| **xiaohu-video-md** | 总指挥。下载 / 提音频 / Whisper 转写 / 调用润色 / 烧字幕 / 出 Markdown |
-| **xiaohu-subtitle-polish** | 字幕翻译与润色。纠错、翻译、断句、去标点、时间戳对齐、双语 ASS |
-| **xiaohu-video-download** | 纯下载工具。下视频 / 下音频 / 下播放列表 / 给本地视频烧字幕 |
+| **xiaohu-video-md** | 總指揮。下載 / 提音訊 / Whisper 轉寫 / 呼叫潤色 / 燒字幕 / 出 Markdown |
+| **xiaohu-subtitle-polish** | 字幕翻譯與潤色。糾錯、翻譯、斷句、去標點、時間戳對齊、雙語 ASS |
+| **xiaohu-video-download** | 純下載工具。下影片 / 下音訊 / 下播放列表 / 給本地影片燒字幕 |
 
-翻译管线由 `xiaohu-video-md` 总调度，翻译那一步它自己会去叫 `xiaohu-subtitle-polish`。三个技能各自独立，也可单独用。
+翻譯管線由 `xiaohu-video-md` 總排程，翻譯那一步它自己會去叫 `xiaohu-subtitle-polish`。三個技能各自獨立，也可單獨用。
 
 ### 演示案例
 
-同一段 a16z 英文访谈，翻成中 / 日 / 韩 / 阿 / 法 5 种语言的双语字幕——各语种译文在上、英文原文在下，从右往左书写的阿拉伯语也排得整整齐齐：
+同一段 a16z 英文訪談，翻成中 / 日 / 韓 / 阿 / 法 5 種語言的雙語字幕——各語種譯文在上、英文原文在下，從右往左書寫的阿拉伯語也排得整整齊齊：
 
-![多语言双语字幕对比](assets/demo-multilang.jpg)
+![多語言雙語字幕對比](assets/demo-multilang.jpg)
 
-烧进画面后的中英双语字幕（中文大、英文小，贴底不挡人）：
+燒進畫面後的中英雙語字幕（中文大、英文小，貼底不擋人）：
 
-![中英双语字幕实拍](assets/demo-bilingual.jpg)
+![中英雙語字幕實拍](assets/demo-bilingual.jpg)
 
-### 支持哪些 AI 编程工具
+### 支援哪些 AI 程式設計工具
 
-核心是脚本 + 说明书（每个技能的 `SKILL.md`），**任何能读技能/指令文件、又能跑命令的 AI 编程工具都能驱动它**。各家加载方式不同：
+核心是指令碼 + 說明書（每個技能的 `SKILL.md`），**任何能讀技能/指令檔案、又能跑命令的 AI 程式設計工具都能驅動它**。各家載入方式不同：
 
-- **Claude Code**：原生技能。`install.sh` 直接把三个技能装进 `~/.claude/skills/`
-- **OpenClaw（小龙虾）**：同样是技能制，按它的 `openclaw skills` 方式装入即可
-- **Gemini CLI**：仓库自带 `gemini-extension.json`，作为 extension 加载
-- **Codex 等其他**：把对应技能的 `SKILL.md` 喂给它当规则，让它照着调用 `scripts/` 里的脚本；或者直接手动跑脚本
+- **Claude Code**：原生技能。`install.sh` 直接把三個技能裝進 `~/.claude/skills/`
+- **OpenClaw（小龍蝦）**：同樣是技能制，按它的 `openclaw skills` 方式裝入即可
+- **Gemini CLI**：倉庫自帶 `gemini-extension.json`，作為 extension 載入
+- **Codex 等其他**：把對應技能的 `SKILL.md` 餵給它當規則，讓它照著呼叫 `scripts/` 裡的指令碼；或者直接手動跑指令碼
 
-下面的安装步骤以 Claude Code 为例，其他工具把"复制到 `~/.claude/skills/`"换成各自的技能目录即可。
+下面的安裝步驟以 Claude Code 為例，其他工具把"複製到 `~/.claude/skills/`"換成各自的技能目錄即可。
 
-### 安装
+### 安裝
 
-#### 一、macOS（最顺，尤其是 Apple Silicon）
+#### 一、macOS（最順，尤其是 Apple Silicon）
 
 ```bash
-# 1. 基础工具（没装 Homebrew 先去 brew.sh 装）
+# 1. 基礎工具（沒裝 Homebrew 先去 brew.sh 裝）
 brew install yt-dlp ffmpeg
 
-# 2. 转写引擎（Apple Silicon 选 mlx-whisper，走 GPU 加速最快）
+# 2. 轉寫引擎（Apple Silicon 選 mlx-whisper，走 GPU 加速最快）
 pip3 install --break-system-packages mlx-whisper
 # 非 Apple Silicon 的 Mac 用兜底引擎：
 # pip3 install --break-system-packages faster-whisper
 
-# 3. 装技能
+# 3. 裝技能
 git clone https://github.com/xiaohuailabs/xiaohu-video-translate.git
 cd xiaohu-video-translate
 bash install.sh
 ```
 
-然后在 `~/.claude/skills/xiaohu-video-md/config.json` 把 `output_dir` 改成你的绝对路径。MLX 模型首次运行会自动从 HuggingFace 下载（约 1.5GB），**不用手动下载**。
+然後在 `~/.claude/skills/xiaohu-video-md/config.json` 把 `output_dir` 改成你的絕對路徑。MLX 模型首次執行會自動從 HuggingFace 下載（約 1.5GB），**不用手動下載**。
 
-> `whisper-cpp` 是个**可选的备份转写引擎**，默认走 mlx-whisper / faster-whisper 就不用装它。只有想用 whisper-cli（纯转文字最快）时才 `brew install whisper-cpp`，并把 ggml 模型下到 `~/.cache/whisper-cpp/`（命令见各技能的 `初始化.md`）。
+> `whisper-cpp` 是個**可選的備份轉寫引擎**，預設走 mlx-whisper / faster-whisper 就不用裝它。只有想用 whisper-cli（純轉文字最快）時才 `brew install whisper-cpp`，並把 ggml 模型下到 `~/.cache/whisper-cpp/`（命令見各技能的 `初始化.md`）。
 
 #### 二、Windows
 
-这套工具是按 Mac 调的，Windows 上能跑，但有**三处真实区别**，别照搬 Mac 步骤。
+這套工具是按 Mac 調的，Windows 上能跑，但有**三處真實區別**，別照搬 Mac 步驟。
 
-**最省事：用 WSL（Windows 里的 Linux 子系统）。** 装好 WSL2 + Ubuntu 后，基本等同 Linux：
+**最省事：用 WSL（Windows 裡的 Linux 子系統）。** 裝好 WSL2 + Ubuntu 後，基本等同 Linux：
 
 ```bash
 sudo apt update && sudo apt install -y ffmpeg
-pip3 install yt-dlp faster-whisper        # Windows 没有 Apple GPU，用 faster-whisper
+pip3 install yt-dlp faster-whisper        # Windows 沒有 Apple GPU，用 faster-whisper
 git clone https://github.com/xiaohuailabs/xiaohu-video-translate.git
 cd xiaohu-video-translate && bash install.sh
 ```
 
-**原生 Windows（不用 WSL）要注意三点：**
+**原生 Windows（不用 WSL）要注意三點：**
 
-1. **转写引擎用 faster-whisper**，不要装 mlx-whisper（MLX 只支持苹果芯片）。脚本检测到没有 MLX 会自动降级到 faster-whisper：
+1. **轉寫引擎用 faster-whisper**，不要裝 mlx-whisper（MLX 只支援蘋果晶片）。指令碼檢測到沒有 MLX 會自動降級到 faster-whisper：
    ```powershell
    pip install yt-dlp faster-whisper
-   winget install Gyan.FFmpeg        # 或用 scoop / choco 装 ffmpeg
+   winget install Gyan.FFmpeg        # 或用 scoop / choco 裝 ffmpeg
    ```
-2. **`install.sh` 是 bash 脚本**，原生 Windows 用 Git Bash 跑，或者手动把 `skills/` 下三个文件夹复制到你的工具技能目录，再把每个 `config.example.json` 复制成 `config.json`。
-3. **烧字幕的中文字体要换**：脚本里默认用 Mac 的苹方（PingFang SC）。Windows 上没有这个字体，中文会显示成方块。把烧录命令里的 `FontName=PingFang SC` 换成 `FontName=Microsoft YaHei`（微软雅黑，Windows 自带），水印字体路径换成 Windows 字体（如 `C:/Windows/Fonts/msyh.ttc`）。
+2. **`install.sh` 是 bash 指令碼**，原生 Windows 用 Git Bash 跑，或者手動把 `skills/` 下三個資料夾複製到你的工具技能目錄，再把每個 `config.example.json` 複製成 `config.json`。
+3. **燒字幕的中文字型要換**：腳本里預設用 Mac 的蘋方（PingFang SC）。Windows 上沒有這個字型，中文會顯示成方塊。把燒錄命令裡的 `FontName=PingFang SC` 換成 `FontName=Microsoft YaHei`（微軟雅黑，Windows 自帶），水印字型路徑換成 Windows 字型（如 `C:/Windows/Fonts/msyh.ttc`）。
 
-> 字体这一条对 Linux 也一样：Linux 没有苹方，需要装并改用 Noto Sans CJK 之类的中文字体。
+> 字型這一條對 Linux 也一樣：Linux 沒有蘋方，需要裝並改用 Noto Sans CJK 之類的中文字型。
 
 #### 三、Linux
 
-跟 Windows 的 WSL 步骤一致：`apt install ffmpeg` + `pip install yt-dlp faster-whisper`，烧字幕时把字体换成系统自带的中文字体（如 Noto Sans CJK）。
+跟 Windows 的 WSL 步驟一致：`apt install ffmpeg` + `pip install yt-dlp faster-whisper`，燒字幕時把字型換成系統自帶的中文字型（如 Noto Sans CJK）。
 
-> 想让烧字幕在 Windows / Linux 上**自动选对字体、开箱即用**？欢迎提 issue，这块正在做跨平台适配。
+> 想讓燒字幕在 Windows / Linux 上**自動選對字型、開箱即用**？歡迎提 issue，這塊正在做跨平臺適配。
 
-### 怎么用
+### 怎麼用
 
-装好后**重启你的 AI 编程工具**，然后用大白话说：
+裝好後**重啟你的 AI 程式設計工具**，然後用大白話說：
 
-| 你说的话 | 它做的事 |
+| 你說的話 | 它做的事 |
 |---------|---------|
-| `把这个链接翻译成中文字幕视频 https://youtu.be/xxxx` | 全流程：下载→转写→翻译→烧字幕→出文稿 |
-| `翻译这个日语视频，要中英双语字幕 https://...` | 同上，多语种源，双语字幕 |
-| `把这个视频转成文字 https://...` | 只出 Markdown 文稿，不烧字幕 |
-| `给我本地这个视频加中文字幕 ~/Movies/talk.mp4` | 本地文件直接处理 |
-| `下载这个视频 https://...` | 只下载视频 + 外挂字幕 |
-| `用快速模式转写 https://...` | 换更快但略低精度的模型 |
-| `翻译时不要水印` | 关掉水印 |
+| `把這個連結翻譯成中文字幕影片 https://youtu.be/xxxx` | 全流程：下載→轉寫→翻譯→燒字幕→出文稿 |
+| `翻譯這個日語影片，要中英雙語字幕 https://...` | 同上，多語種源，雙語字幕 |
+| `把這個影片轉成文字 https://...` | 只出 Markdown 文稿，不燒字幕 |
+| `給我本地這個影片加中文字幕 ~/Movies/talk.mp4` | 本地檔案直接處理 |
+| `下載這個影片 https://...` | 只下載影片 + 外掛字幕 |
+| `用快速模式轉寫 https://...` | 換更快但略低精度的模型 |
+| `翻譯時不要水印` | 關掉水印 |
 
-抖音视频第一次用要先登录一次：运行一次 `python3 ~/.claude/skills/xiaohu-video-md/scripts/douyin_login.py`，弹出的浏览器里扫码登录，登录态只存在你本机。
+抖音影片第一次用要先登入一次：執行一次 `python3 ~/.claude/skills/xiaohu-video-md/scripts/douyin_login.py`，彈出的瀏覽器裡掃碼登入，登入態只存在你本機。
 
-### 常见问题
+### 常見問題
 
-- **YouTube 下载报 403 / SABR / PO Token？** 脚本会自动从浏览器读 cookies 重试（默认 Chrome）。还不行就挂代理：给脚本加 `--proxy http://127.0.0.1:7890`。
-- **烧出来的中文字幕是方块？** 多半是字体问题：macOS 用苹方，Windows 改微软雅黑，Linux 改 Noto Sans CJK（见上方安装说明）。
-- **字幕跑在说话人前面 / 半句挤一起？** 本工具用词级时间戳按句子和停顿切，正常不会；个别片段不对多半是 BGM 太响导致 Whisper 误判，可要求重转。
-- **抖音报未登录？** 重跑一次 `douyin_login.py`。
+- **YouTube 下載報 403 / SABR / PO Token？** 指令碼會自動從瀏覽器讀 cookies 重試（預設 Chrome）。還不行就掛代理：給指令碼加 `--proxy http://127.0.0.1:7890`。
+- **燒出來的中文字幕是方塊？** 多半是字型問題：macOS 用蘋方，Windows 改微軟雅黑，Linux 改 Noto Sans CJK（見上方安裝說明）。
+- **字幕跑在說話人前面 / 半句擠一起？** 本工具用詞級時間戳按句子和停頓切，正常不會；個別片段不對多半是 BGM 太響導致 Whisper 誤判，可要求重轉。
+- **抖音報未登入？** 重跑一次 `douyin_login.py`。
 
 ### License
 
-[MIT](./LICENSE)。字幕样式、水印默认值随意改。注意：**不要把你自己的 `config.json` 或抖音登录态提交到任何公开仓库**（`.gitignore` 已默认排除）。
+[MIT](./LICENSE)。字幕樣式、水印預設值隨意改。注意：**不要把你自己的 `config.json` 或抖音登入態提交到任何公開倉庫**（`.gitignore` 已預設排除）。
 
 ---
 

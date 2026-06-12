@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 #
-# xiaohu-video-translate 一键安装脚本
-# 把三个技能复制到 ~/.claude/skills/，并从模板生成 config.json
+# xiaohu-video-translate 一鍵安裝指令碼
+# 把三個技能複製到 ~/.claude/skills/，並從模板生成 config.json
 #
 # 用法：
 #   bash install.sh
@@ -14,25 +14,25 @@ SKILLS_DST="$HOME/.claude/skills"
 
 SKILLS=(xiaohu-video-download xiaohu-video-md xiaohu-subtitle-polish)
 
-echo "==> 安装目标：$SKILLS_DST"
+echo "==> 安裝目標：$SKILLS_DST"
 mkdir -p "$SKILLS_DST"
 
 for s in "${SKILLS[@]}"; do
-  echo "==> 复制技能：$s"
+  echo "==> 複製技能：$s"
   rm -rf "$SKILLS_DST/$s"
   cp -R "$SKILLS_SRC/$s" "$SKILLS_DST/$s"
 
-  # 从模板生成 config.json（已存在则不覆盖，保护用户已有配置）
+  # 從模板生成 config.json（已存在則不覆蓋，保護使用者已有配置）
   example="$SKILLS_DST/$s/config.example.json"
   config="$SKILLS_DST/$s/config.json"
   if [ -f "$example" ] && [ ! -f "$config" ]; then
     cp "$example" "$config"
-    echo "    已生成 config.json（请按需修改 output_dir）"
+    echo "    已生成 config.json（請按需修改 output_dir）"
   fi
 done
 
 echo ""
-echo "==> 检查命令行依赖"
+echo "==> 檢查命令列依賴"
 missing=()
 for bin in yt-dlp ffmpeg; do
   if command -v "$bin" >/dev/null 2>&1; then
@@ -43,34 +43,34 @@ for bin in yt-dlp ffmpeg; do
   fi
 done
 
-# whisper-cli 是可选备份转写引擎，缺了不影响默认流程（默认走 mlx/faster，模型自动下载）
+# whisper-cli 是可選備份轉寫引擎，缺了不影響預設流程（預設走 mlx/faster，模型自動下載）
 if command -v whisper-cli >/dev/null 2>&1; then
-  echo "    [OK] whisper-cli（可选备份引擎）"
+  echo "    [OK] whisper-cli（可選備份引擎）"
 else
-  echo "    [--] whisper-cli 未装（可选备份引擎，默认走 mlx/faster，不需要它）"
+  echo "    [--] whisper-cli 未裝（可選備份引擎，預設走 mlx/faster，不需要它）"
 fi
 
 if [ "${#missing[@]}" -gt 0 ]; then
   echo ""
   case "$(uname -s)" in
-    Darwin) echo "缺少依赖，用 Homebrew 安装：    brew install ${missing[*]}" ;;
-    Linux)  echo "缺少依赖（示例）：              sudo apt install ffmpeg && pip3 install yt-dlp" ;;
-    *)      echo "缺少依赖：${missing[*]}（Windows 建议用 WSL，或用 winget / pip 安装）" ;;
+    Darwin) echo "缺少依賴，用 Homebrew 安裝：    brew install ${missing[*]}" ;;
+    Linux)  echo "缺少依賴（示例）：              sudo apt install ffmpeg && pip3 install yt-dlp" ;;
+    *)      echo "缺少依賴：${missing[*]}（Windows 建議用 WSL，或用 winget / pip 安裝）" ;;
   esac
 fi
 
 echo ""
-echo "==> 检查 Python 转写引擎（任选其一即可）"
+echo "==> 檢查 Python 轉寫引擎（任選其一即可）"
 if python3 -c "import mlx_whisper" 2>/dev/null; then
-  echo "    [OK] mlx-whisper（Apple Silicon Metal GPU 加速，首选）"
+  echo "    [OK] mlx-whisper（Apple Silicon Metal GPU 加速，首選）"
 elif python3 -c "import faster_whisper" 2>/dev/null; then
   echo "    [OK] faster-whisper（CPU 兜底）"
 else
-  echo "    [缺] 两个都没有，建议安装其一："
+  echo "    [缺] 兩個都沒有，建議安裝其一："
   echo "         pip3 install --break-system-packages mlx-whisper      # Apple Silicon"
   echo "         pip3 install --break-system-packages faster-whisper   # 通用"
 fi
 
 echo ""
-echo "==> 完成。重启 Claude Code 后，对它说「把这个 YouTube 链接翻译成中文字幕视频」即可。"
-echo "    每个技能的输出目录在 ~/.claude/skills/<技能名>/config.json 里改。"
+echo "==> 完成。重啟 Claude Code 後，對它說「把這個 YouTube 連結翻譯成中文字幕影片」即可。"
+echo "    每個技能的輸出目錄在 ~/.claude/skills/<技能名>/config.json 裡改。"
