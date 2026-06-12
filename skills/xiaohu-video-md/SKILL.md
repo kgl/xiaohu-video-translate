@@ -368,10 +368,11 @@ ffmpeg -y -i "<影片檔案>" \
 > ffmpeg 的 `drawtext` 濾鏡使用 fontconfig 查詢字型，但 macOS 的 fontconfig **無法索引蘋方**，會回退到 Verdana（不支援中文）→ 中文顯示為方塊。
 > **必須使用 `fontfile=` 指定字型檔案絕對路徑**，禁止使用 `font=` 名稱查詢。
 > 注意：`subtitles` 濾鏡用 CoreText 不受此影響，只有 `drawtext` 需要 `fontfile`。
-> **水印字型用圓體（Yuanti SC）**，比蘋方更好看，且 index 0 就是 SC 簡體，不會出現方塊問題。PingFang.ttc 的 index 0 是 HK 變體，簡體字元顯示為方塊。
+> **水印字型用圓體（Yuanti SC = `Yuanti.ttc` 的 index 0）**，比蘋方更好看，中文能正常顯示、不會出現方塊問題。
+> 註：`Yuanti.ttc` 內含 SC/TC 各三字重（index 0=Yuanti SC、1=Yuanti TC、2=SC Bold、3=TC Bold、4=SC Light、5=TC Light）。但 ffmpeg `drawtext` 以 `fontfile=` 載入 `.ttc` 時**只會取 index 0（Yuanti SC）**、無法指定 face index；繁體字仍可正常顯示，只是字形為簡體版圓體。若要真正的繁體字形（Yuanti TC），須先把 index 1 抽成獨立字型檔再餵給 `fontfile=`。對照之下 PingFang.ttc 的 index 0 是 HK 變體，部分字元顯示為方塊，故水印不用蘋方。
 
 ```bash
-# 1. 解析水印中文字型路徑（圓體 Yuanti SC，index 0 = SC 簡體）
+# 1. 解析水印中文字型路徑（圓體 Yuanti.ttc；drawtext 只取 index 0 = Yuanti SC）
 FONT=$(find /System/Library/AssetsV2 -name "Yuanti.ttc" 2>/dev/null | head -1)
 [ -z "$FONT" ] && FONT=$(find /System/Library/AssetsV2 -name "PingFang.ttc" 2>/dev/null | head -1)
 [ -z "$FONT" ] && FONT="/System/Library/Fonts/STHeiti Medium.ttc"
