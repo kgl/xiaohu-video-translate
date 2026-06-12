@@ -73,7 +73,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
 
 
-def build_ass(items, cn_size, en_size, font="PingFang SC", marginv=16):
+def build_ass(items, cn_size, en_size, font="PingFang TC", marginv=16):
     out = [ASS_HEADER.format(font=font, cn_size=cn_size, marginv=marginv)]
     for start, end, lines in items:
         if len(lines) >= 2:
@@ -132,7 +132,7 @@ SCRIPT_FONT = {
 }
 
 
-def pick_font_for_items(items, default="PingFang SC"):
+def pick_font_for_items(items, default="PingFang TC"):
     """掃描全部字幕文本，按主導文字指令碼自動選字型；中文 / 拉丁回落預設蘋方。"""
     text = "".join("".join(lines) for _, _, lines in items)
     return SCRIPT_FONT.get(_detect_script(text), default)
