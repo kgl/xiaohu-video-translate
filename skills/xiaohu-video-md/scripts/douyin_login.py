@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-抖音登录脚本 - 使用持久化浏览器上下文
-首次使用需要手动登录，之后会自动保存登录状态
+抖音登入指令碼 - 使用持久化瀏覽器上下文
+首次使用需要手動登入，之後會自動儲存登入狀態
 """
 
 import sys
@@ -11,22 +11,22 @@ from pathlib import Path
 try:
     from patchright.sync_api import sync_playwright
 except ImportError:
-    print("❌ 错误: 未安装 patchright")
-    print("请运行: pip install patchright")
+    print("❌ 錯誤: 未安裝 patchright")
+    print("請執行: pip install patchright")
     sys.exit(1)
 
 
 def douyin_login():
-    """启动浏览器并等待用户手动登录抖音"""
+    """啟動瀏覽器並等待使用者手動登入抖音"""
 
-    # 浏览器数据目录
+    # 瀏覽器資料目錄
     user_data_dir = Path(__file__).parent.parent / "data" / "browser_state" / "douyin_profile"
 
-    print("🌟 启动Chrome浏览器，打开抖音登录页面...")
+    print("🌟 啟動Chrome瀏覽器，開啟抖音登入頁面...")
 
-    # 使用真实Chrome和反检测配置
+    # 使用真實Chrome和反檢測配置
     browser_args = [
-        '--disable-blink-features=AutomationControlled',  # 隐藏自动化特征
+        '--disable-blink-features=AutomationControlled',  # 隱藏自動化特徵
         '--disable-dev-shm-usage',
         '--no-sandbox',
         '--no-first-run',
@@ -36,47 +36,47 @@ def douyin_login():
     user_agent = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'
 
     with sync_playwright() as p:
-        # 使用持久化上下文（保存浏览器状态和指纹）
+        # 使用持久化上下文（儲存瀏覽器狀態和指紋）
         context = p.chromium.launch_persistent_context(
             user_data_dir=str(user_data_dir),
             headless=False,
-            channel="chrome",  # 使用真实Chrome
-            no_viewport=True,  # 不设置固定视口
-            ignore_default_args=["--enable-automation"],  # 移除自动化标识
+            channel="chrome",  # 使用真實Chrome
+            no_viewport=True,  # 不設定固定視口
+            ignore_default_args=["--enable-automation"],  # 移除自動化標識
             user_agent=user_agent,
             args=browser_args
         )
 
-        # 使用默认页面
+        # 使用預設頁面
         page = context.pages[0] if context.pages else context.new_page()
 
         try:
-            # 打开抖音首页
+            # 開啟抖音首頁
             douyin_url = "https://www.douyin.com/"
-            print(f"📺 正在打开: {douyin_url}")
+            print(f"📺 正在開啟: {douyin_url}")
             page.goto(douyin_url, wait_until="domcontentloaded", timeout=60000)
 
             print("\n" + "="*60)
-            print("✅ 浏览器已打开抖音页面！")
+            print("✅ 瀏覽器已開啟抖音頁面！")
             print("="*60)
-            print("\n👉 请在浏览器中手动登录抖音账号")
-            print("   登录方式：")
-            print("   - 手机号验证码登录")
-            print("   - 扫码登录")
-            print("   - 抖音账号密码登录")
-            print("\n   💡 登录成功后，脚本会自动检测并保存状态")
-            print("   ⏰ 脚本最多等待 2 分钟")
+            print("\n👉 請在瀏覽器中手動登入抖音賬號")
+            print("   登入方式：")
+            print("   - 手機號驗證碼登入")
+            print("   - 掃碼登入")
+            print("   - 抖音賬號密碼登入")
+            print("\n   💡 登入成功後，指令碼會自動檢測並儲存狀態")
+            print("   ⏰ 指令碼最多等待 2 分鐘")
             print("="*60 + "\n")
 
-            # 轮询检查登录状态
+            # 輪詢檢查登入狀態
             import time
-            max_wait_time = 120  # 最多等待 2 分钟
+            max_wait_time = 120  # 最多等待 2 分鐘
             start_time = time.time()
 
-            print("🔍 检测登录状态中...")
+            print("🔍 檢測登入狀態中...")
 
             def is_logged_in(cookie_list):
-                # 只看真正的会话 cookie，避免将访客态 ttwid 误判为已登录
+                # 只看真正的會話 cookie，避免將訪客態 ttwid 誤判為已登入
                 valid_names = {'sessionid', 'sessionid_ss', 'sid_guard'}
                 for c in cookie_list:
                     name = c.get('name', '')
@@ -87,58 +87,58 @@ def douyin_login():
                 return False
 
             while True:
-                # 检查登录状态
+                # 檢查登入狀態
                 cookies = context.cookies()
                 session_cookies = [c for c in cookies if c.get('name') in ['sessionid', 'sessionid_ss', 'sid_guard']]
 
                 if is_logged_in(session_cookies):
-                    print(f"\n✅ 检测到登录成功！")
+                    print(f"\n✅ 檢測到登入成功！")
                     break
 
-                # 检查超时
+                # 檢查超時
                 elapsed = time.time() - start_time
                 if elapsed >= max_wait_time:
-                    print(f"\n⏰ 等待超时（{max_wait_time}秒），脚本退出")
-                    print("   请重新运行脚本")
+                    print(f"\n⏰ 等待超時（{max_wait_time}秒），指令碼退出")
+                    print("   請重新執行指令碼")
                     break
 
-                # 等待 3 秒后再次检查
+                # 等待 3 秒後再次檢查
                 time.sleep(3)
-                print(f"   检测中... ({int(elapsed)}秒)", end='\r')
+                print(f"   檢測中... ({int(elapsed)}秒)", end='\r')
 
             # 提取cookies
             cookies = context.cookies()
-            print(f"\n✅ 成功提取 {len(cookies)} 个cookies")
+            print(f"\n✅ 成功提取 {len(cookies)} 個cookies")
 
-            # 保存cookies到文件（用于调试）
+            # 儲存cookies到檔案（用於除錯）
             cookies_file = Path(__file__).parent.parent / "data" / "tmp" / "douyin_cookies.json"
             cookies_file.parent.mkdir(parents=True, exist_ok=True)
 
             with open(cookies_file, 'w') as f:
                 json.dump(cookies, f, indent=2)
 
-            print(f"📁 Cookies已保存到: {cookies_file}")
-            print(f"📁 浏览器状态已保存在: {user_data_dir}")
+            print(f"📁 Cookies已儲存到: {cookies_file}")
+            print(f"📁 瀏覽器狀態已儲存在: {user_data_dir}")
 
-            # 检查关键cookies
+            # 檢查關鍵cookies
             session_cookies = [c for c in cookies if c.get('name') in ['sessionid', 'sessionid_ss', 'sid_guard']]
 
             if session_cookies:
-                print(f"\n✅ 登录成功！检测到 {len(session_cookies)} 个关键cookies")
-                print("\n🔑 关键Cookies:")
+                print(f"\n✅ 登入成功！檢測到 {len(session_cookies)} 個關鍵cookies")
+                print("\n🔑 關鍵Cookies:")
                 for cookie in session_cookies:
                     print(f"   - {cookie['name']}: {cookie['value'][:30]}...")
             else:
-                print("\n⚠️  未检测到登录cookies，可能登录未成功")
-                print("   请重新运行此脚本")
+                print("\n⚠️  未檢測到登入cookies，可能登入未成功")
+                print("   請重新執行此指令碼")
 
             print("\n" + "="*60)
-            print("✅ 完成！浏览器已关闭")
-            print("💡 下次使用时会自动使用本次的登录状态，无需重复登录")
+            print("✅ 完成！瀏覽器已關閉")
+            print("💡 下次使用時會自動使用本次的登入狀態，無需重複登入")
             print("="*60)
 
         except Exception as e:
-            print(f"❌ 错误: {e}")
+            print(f"❌ 錯誤: {e}")
             import traceback
             traceback.print_exc()
 

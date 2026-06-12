@@ -5,11 +5,11 @@
   "__ui": {
     "fields": {
       "output_dir": {
-        "label": "输出根目录",
+        "label": "輸出根目錄",
         "type": "directory",
         "required": true,
-        "description": "本技能所有产物的输出根目录。脚本会在该目录下创建 tmp/（临时文件）与 data/（最终输出）。",
-        "placeholder": "请选择输出目录…"
+        "description": "本技能所有產物的輸出根目錄。指令碼會在該目錄下建立 tmp/（臨時檔案）與 data/（最終輸出）。",
+        "placeholder": "請選擇輸出目錄…"
       }
     },
     "order": [

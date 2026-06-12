@@ -1,6 +1,6 @@
 {
   "name": "xiaohu-video-download",
   "version": "1.0.0",
-  "description": "视频下载与处理工具：支持 YouTube/Bilibili/抖音视频下载、音频提取、播放列表批量下载，以及本地视频 AI 烧录中文字幕。",
+  "description": "影片下載與處理工具：支援 YouTube/Bilibili/抖音影片下載、音訊提取、播放列表批次下載，以及本地影片 AI 燒錄中文字幕。",
   "contextFileName": "SKILL.md"
 }

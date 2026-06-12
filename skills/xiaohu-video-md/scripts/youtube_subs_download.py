@@ -31,7 +31,7 @@ def _load_output_root(outdir: str | None) -> Path:
         root = Path(os.path.expanduser(str(cfg.get("output_dir", "")).strip())).resolve()
 
     if not root.is_absolute():
-        raise SystemExit("output_dir 必须是绝对路径或以 ~ 开头")
+        raise SystemExit("output_dir 必須是絕對路徑或以 ~ 開頭")
 
     (root / "tmp").mkdir(parents=True, exist_ok=True)
     (root / "data").mkdir(parents=True, exist_ok=True)
@@ -42,24 +42,24 @@ def _run(cmd: list[str]) -> int:
     try:
         return int(subprocess.run(cmd, check=False).returncode)
     except FileNotFoundError:
-        raise SystemExit("未找到 yt-dlp，请先安装（见 初始化.md）")
+        raise SystemExit("未找到 yt-dlp，請先安裝（見 初始化.md）")
 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("url", help="YouTube 视频链接")
-    ap.add_argument("--outdir", help="覆盖 config.json 的 output_dir（必须是绝对路径或以 ~ 开头）")
+    ap.add_argument("url", help="YouTube 影片連結")
+    ap.add_argument("--outdir", help="覆蓋 config.json 的 output_dir（必須是絕對路徑或以 ~ 開頭）")
     ap.add_argument("--proxy", default="", help="代理，例如 http://127.0.0.1:7890")
-    ap.add_argument("--browser", default="chrome", help="失败后从哪个浏览器读取 cookies（默认 chrome）")
+    ap.add_argument("--browser", default="chrome", help="失敗後從哪個瀏覽器讀取 cookies（預設 chrome）")
     ap.add_argument(
         "--langs",
         default="zh-Hans,zh-CN,en",
-        help="字幕语言优先级（对应 yt-dlp --sub-lang）",
+        help="字幕語言優先順序（對應 yt-dlp --sub-lang）",
     )
     ap.add_argument(
         "--force-cookies",
         action="store_true",
-        help="跳过第一次尝试，直接使用 --cookies-from-browser",
+        help="跳過第一次嘗試，直接使用 --cookies-from-browser",
     )
     args = ap.parse_args()
 

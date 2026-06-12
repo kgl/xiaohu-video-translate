@@ -1,6 +1,6 @@
 {
   "name": "xiaohu-video-md",
   "version": "1.0.0",
-  "description": "视频转写与 Markdown 生成工具：支持字幕抓取或音频转写，生成中文及原文对照的 Markdown 文档。",
+  "description": "影片轉寫與 Markdown 生成工具：支援字幕抓取或音訊轉寫，生成中文及原文對照的 Markdown 文件。",
   "contextFileName": "SKILL.md"
 }

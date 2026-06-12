@@ -32,7 +32,7 @@ def _load_output_root(outdir: str | None) -> Path:
         root = Path(os.path.expanduser(raw)).resolve()
 
     if not root.is_absolute():
-        raise SystemExit("output_dir 必须是绝对路径或以 ~ 开头")
+        raise SystemExit("output_dir 必須是絕對路徑或以 ~ 開頭")
 
     (root / "tmp").mkdir(parents=True, exist_ok=True)
     (root / "data").mkdir(parents=True, exist_ok=True)
@@ -45,36 +45,36 @@ def _run(cmd: list[str]) -> int:
         p = subprocess.run(cmd, check=False)
         return int(p.returncode)
     except FileNotFoundError:
-        raise SystemExit("未找到 yt-dlp，请先安装（见 初始化.md）")
+        raise SystemExit("未找到 yt-dlp，請先安裝（見 初始化.md）")
 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("url", help="YouTube 视频链接")
-    ap.add_argument("--outdir", help="覆盖 config.json 的 output_dir（必须是绝对路径或以 ~ 开头）")
+    ap.add_argument("url", help="YouTube 影片連結")
+    ap.add_argument("--outdir", help="覆蓋 config.json 的 output_dir（必須是絕對路徑或以 ~ 開頭）")
     ap.add_argument(
         "--browser",
         default="chrome",
-        help="失败后用哪个浏览器的 cookies 进行重试（默认：chrome；也可 firefox/safari/brave/edge 等）",
+        help="失敗後用哪個瀏覽器的 cookies 進行重試（預設：chrome；也可 firefox/safari/brave/edge 等）",
     )
     ap.add_argument("--proxy", default="", help="代理，例如 http://127.0.0.1:7890")
     ap.add_argument(
         "--format",
-        # 优先 H.264 (avc1) 编码。YouTube mp4 容器可装 AV1，而 X/Twitter 等社交平台不支持 AV1。
-        # 2026-04-24 踩坑：默认拿到 format 399(AV1)导致 X 上传失败。
+        # 優先 H.264 (avc1) 編碼。YouTube mp4 容器可裝 AV1，而 X/Twitter 等社交平臺不支援 AV1。
+        # 2026-04-24 踩坑：預設拿到 format 399(AV1)導致 X 上傳失敗。
         default='bestvideo[vcodec^=avc1][ext=mp4]+bestaudio[ext=m4a]/bestvideo[ext=mp4]+bestaudio[ext=m4a]/best[ext=mp4]/best',
-        help="yt-dlp -f 参数（默认优先 H.264 avc1，兼容 X/Twitter 上传）",
+        help="yt-dlp -f 引數（預設優先 H.264 avc1，相容 X/Twitter 上傳）",
     )
     ap.add_argument(
         "--output",
         # Avoid clobbering an older low-res file that used the plain title name.
         default="%(title).40s-best.%(ext)s",
-        help="输出文件名模板（会写入 <输出根>/data/ 下）",
+        help="輸出檔名模板（會寫入 <輸出根>/data/ 下）",
     )
     ap.add_argument(
         "--force-cookies",
         action="store_true",
-        help="跳过第一次尝试，直接使用 --cookies-from-browser",
+        help="跳過第一次嘗試，直接使用 --cookies-from-browser",
     )
     args = ap.parse_args()
 
