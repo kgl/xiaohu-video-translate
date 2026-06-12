@@ -358,7 +358,7 @@ python3 ~/.claude/skills/xiaohu-subtitle-polish/scripts/bilingual_ass.py \
 **無水印燒錄**（僅使用者明確說"不要水印"時）：
 ```bash
 ffmpeg -y -i "<影片檔案>" \
-  -vf "subtitles=<輸出根>/tmp/<檔名>-zh.srt:force_style='FontName=PingFang SC,Bold=1,FontSize=20,PrimaryColour=&H00FFFFFF,OutlineColour=&H40000000,Outline=1,Shadow=0,MarginV=30'" \
+  -vf "subtitles=<輸出根>/tmp/<檔名>-zh.srt:force_style='FontName=PingFang TC,Bold=1,FontSize=20,PrimaryColour=&H00FFFFFF,OutlineColour=&H40000000,Outline=1,Shadow=0,MarginV=30'" \
   -c:a aac -b:a 128k ~/Downloads/<影片標題>-中文字幕.mp4
 ```
 
@@ -380,7 +380,7 @@ FONT=$(find /System/Library/AssetsV2 -name "Yuanti.ttc" 2>/dev/null | head -1)
 # 水印預設引數：透明度 28%、每次 4 秒、0.5 秒漸隱漸出、左上角、出現 3 次
 # 時間點均勻分佈（示例：8s/38s/72s，根據影片時長調整）
 ffmpeg -y -i "<影片檔案>" \
-  -vf "subtitles=<SRT路徑>:force_style='FontName=PingFang SC,Bold=1,FontSize=20,PrimaryColour=&H00FFFFFF,OutlineColour=&H40000000,Outline=1,Shadow=0,MarginV=30',\
+  -vf "subtitles=<SRT路徑>:force_style='FontName=PingFang TC,Bold=1,FontSize=20,PrimaryColour=&H00FFFFFF,OutlineColour=&H40000000,Outline=1,Shadow=0,MarginV=30',\
 drawtext=text='<水印文字>':fontfile=${FONT}:fontsize=44:fontcolor=white:alpha='0.28*min(min((t-T1)/0.5,1),(T1+4-t)/0.5)':x=40:y=35:enable='between(t,T1,T1+4)',\
 drawtext=text='<水印文字>':fontfile=${FONT}:fontsize=44:fontcolor=white:alpha='0.28*min(min((t-T2)/0.5,1),(T2+4-t)/0.5)':x=40:y=35:enable='between(t,T2,T2+4)',\
 drawtext=text='<水印文字>':fontfile=${FONT}:fontsize=44:fontcolor=white:alpha='0.28*min(min((t-T3)/0.5,1),(T3+4-t)/0.5)':x=40:y=35:enable='between(t,T3,T3+4)'" \

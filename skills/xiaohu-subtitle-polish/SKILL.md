@@ -205,7 +205,7 @@ description: "專業字幕潤色技能：將 ASR 轉寫或外語字幕翻譯潤�
 
 ```bash
 ffmpeg -y -i input.mp4 \
-  -vf "subtitles=subtitle.srt:force_style='FontName=PingFang SC,Bold=1,FontSize=20,PrimaryColour=&H00FFFFFF,OutlineColour=&H40000000,Outline=1,Shadow=0,MarginV=30'" \
+  -vf "subtitles=subtitle.srt:force_style='FontName=PingFang TC,Bold=1,FontSize=20,PrimaryColour=&H00FFFFFF,OutlineColour=&H40000000,Outline=1,Shadow=0,MarginV=30'" \
   -c:a aac -b:a 128k output.mp4
 ```
 
@@ -218,7 +218,7 @@ ffmpeg -y -i input.mp4 \
 **720p 避讓**：
 ```bash
 ffmpeg -y -i input.mp4 \
-  -vf "subtitles=subtitle.srt:force_style='FontName=PingFang SC,Bold=1,FontSize=18,PrimaryColour=&H00FFFFFF,OutlineColour=&H40000000,Outline=1,Shadow=0,MarginV=80'" \
+  -vf "subtitles=subtitle.srt:force_style='FontName=PingFang TC,Bold=1,FontSize=18,PrimaryColour=&H00FFFFFF,OutlineColour=&H40000000,Outline=1,Shadow=0,MarginV=80'" \
   -c:a aac -b:a 128k output.mp4
 ```
 > 720p + MarginV=80 + FontSize=18 經驗證不遮擋（2026-03-17 NVIDIA Olaf 影片）。
@@ -226,7 +226,7 @@ ffmpeg -y -i input.mp4 \
 **1080p 避讓**：
 ```bash
 ffmpeg -y -i input.mp4 \
-  -vf "subtitles=subtitle.srt:force_style='FontName=PingFang SC,Bold=1,FontSize=19,PrimaryColour=&H00FFFFFF,OutlineColour=&H40000000,Outline=1,Shadow=0,MarginV=42'" \
+  -vf "subtitles=subtitle.srt:force_style='FontName=PingFang TC,Bold=1,FontSize=19,PrimaryColour=&H00FFFFFF,OutlineColour=&H40000000,Outline=1,Shadow=0,MarginV=42'" \
   -c:a aac -b:a 128k output.mp4
 ```
 > 1080p + MarginV=42 + FontSize=19 經驗證不遮擋（2026-03-15 HydraDB 影片）。
@@ -237,7 +237,7 @@ ffmpeg -y -i input.mp4 \
 
 | 引數 | 預設值 | 720p避讓 | 1080p避讓 | 說明 |
 |------|-------|---------|----------|------|
-| FontName | PingFang SC | 同 | 同 | 蘋方字型 |
+| FontName | PingFang TC | 同 | 同 | 蘋方字型 |
 | Bold | 1 | 同 | 同 | 加粗 |
 | FontSize | 20 | 18 | 19 | 避讓時略小 |
 | PrimaryColour | &H00FFFFFF | 同 | 同 | 白字 |

@@ -118,7 +118,7 @@ cd xiaohu-video-translate && bash install.sh
    winget install Gyan.FFmpeg        # 或用 scoop / choco 裝 ffmpeg
    ```
 2. **`install.sh` 是 bash 指令碼**，原生 Windows 用 Git Bash 跑，或者手動把 `skills/` 下三個資料夾複製到你的工具技能目錄，再把每個 `config.example.json` 複製成 `config.json`。
-3. **燒字幕的中文字型要換**：腳本里預設用 Mac 的蘋方（PingFang SC）。Windows 上沒有這個字型，中文會顯示成方塊。把燒錄命令裡的 `FontName=PingFang SC` 換成 `FontName=Microsoft YaHei`（微軟雅黑，Windows 自帶），水印字型路徑換成 Windows 字型（如 `C:/Windows/Fonts/msyh.ttc`）。
+3. **燒字幕的中文字型要換**：腳本里預設用 Mac 的蘋方（PingFang TC）。Windows 上沒有這個字型，中文會顯示成方塊。把燒錄命令裡的 `FontName=PingFang TC` 換成 `FontName=Microsoft YaHei`（微軟雅黑，Windows 自帶），水印字型路徑換成 Windows 字型（如 `C:/Windows/Fonts/msyh.ttc`）。
 
 > 字型這一條對 Linux 也一樣：Linux 沒有蘋方，需要裝並改用 Noto Sans CJK 之類的中文字型。
 
@@ -226,7 +226,7 @@ cd xiaohu-video-translate && bash install.sh
 
 1. Use **faster-whisper**, not mlx-whisper (MLX is Apple-Silicon-only; the script auto-falls-back): `pip install yt-dlp faster-whisper` + `winget install Gyan.FFmpeg`
 2. `install.sh` is bash — run it under Git Bash, or manually copy the three `skills/` folders into your tool's skill directory and copy each `config.example.json` to `config.json`
-3. Swap the burn-in font: change `FontName=PingFang SC` to `FontName=Microsoft YaHei`, and the watermark font path to a Windows font (e.g. `C:/Windows/Fonts/msyh.ttc`)
+3. Swap the burn-in font: change `FontName=PingFang TC` to `FontName=Microsoft YaHei`, and the watermark font path to a Windows font (e.g. `C:/Windows/Fonts/msyh.ttc`)
 
 **Linux** — same as WSL: `apt install ffmpeg` + `pip install yt-dlp faster-whisper`, and use a CJK font (e.g. Noto Sans CJK) for burn-in.
 

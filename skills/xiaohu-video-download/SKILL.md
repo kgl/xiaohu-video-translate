@@ -213,7 +213,7 @@ cp "<影片標題>.mp4" temp_video.mp4
 cp "<選定字幕檔案>" temp_subs.srt
 
 ffmpeg -y -i temp_video.mp4 \
-  -vf "subtitles=temp_subs.srt:force_style='FontName=PingFang SC,Bold=1,FontSize=24,PrimaryColour=&H00FFFFFF,OutlineColour=&H40000000,Outline=1,Shadow=0,MarginV=30'" \
+  -vf "subtitles=temp_subs.srt:force_style='FontName=PingFang TC,Bold=1,FontSize=24,PrimaryColour=&H00FFFFFF,OutlineColour=&H40000000,Outline=1,Shadow=0,MarginV=30'" \
   -c:a copy \
   "<輸出檔名>.mp4"
 ```
@@ -256,7 +256,7 @@ cp "<影片標題>.mp4" temp_video.mp4
 cp "<選定字幕檔案>" temp_subs.srt
 
 ffmpeg -y -i temp_video.mp4 \
-  -vf "subtitles=temp_subs.srt:force_style='FontName=PingFang SC,Bold=1,FontSize=22,PrimaryColour=&H00FFFFFF,OutlineColour=&H40000000,Outline=1,Shadow=0,MarginV=50'" \
+  -vf "subtitles=temp_subs.srt:force_style='FontName=PingFang TC,Bold=1,FontSize=22,PrimaryColour=&H00FFFFFF,OutlineColour=&H40000000,Outline=1,Shadow=0,MarginV=50'" \
   -c:a copy \
   "<輸出檔名>.mp4"
 ```
