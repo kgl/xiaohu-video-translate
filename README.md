@@ -142,18 +142,15 @@ cd xiaohu-video-translate && bash install.sh
 | `用快速模式轉寫 https://...` | 換更快但略低精度的模型 |
 | `翻譯時不要水印` | 關掉水印 |
 
-抖音影片第一次用要先登入一次：執行一次 `python3 ~/.claude/skills/xiaohu-video-md/scripts/douyin_login.py`，彈出的瀏覽器裡掃碼登入，登入態只存在你本機。
-
 ### 常見問題
 
 - **YouTube 下載報 403 / SABR / PO Token？** 指令碼會自動從瀏覽器讀 cookies 重試（預設 Chrome）。還不行就掛代理：給指令碼加 `--proxy http://127.0.0.1:7890`。
 - **燒出來的中文字幕是方塊？** 多半是字型問題：macOS 用蘋方，Windows 改微軟雅黑，Linux 改 Noto Sans CJK（見上方安裝說明）。
 - **字幕跑在說話人前面 / 半句擠一起？** 本工具用詞級時間戳按句子和停頓切，正常不會；個別片段不對多半是 BGM 太響導致 Whisper 誤判，可要求重轉。
-- **抖音報未登入？** 重跑一次 `douyin_login.py`。
 
 ### License
 
-[MIT](./LICENSE)。字幕樣式、水印預設值隨意改。注意：**不要把你自己的 `config.json` 或抖音登入態提交到任何公開倉庫**（`.gitignore` 已預設排除）。
+[MIT](./LICENSE)。字幕樣式、水印預設值隨意改。注意：**不要把你自己的 `config.json` 提交到任何公開倉庫**（`.gitignore` 已預設排除）。
 
 ---
 
@@ -245,4 +242,4 @@ Restart your AI tool, then just say:
 
 ### License
 
-[MIT](./LICENSE). Don't commit your own `config.json` or any Douyin login state to a public repo (already excluded by `.gitignore`).
+[MIT](./LICENSE). Don't commit your own `config.json` to a public repo (already excluded by `.gitignore`).

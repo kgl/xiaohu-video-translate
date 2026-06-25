@@ -153,12 +153,6 @@ yt-dlp -f "bestvideo[vcodec^=avc1][ext=mp4]+bestaudio[ext=m4a]/bestvideo[ext=mp4
 - 無字幕：保留對應影片即可。
 - 不使用 `--embed-subs`，不燒錄字幕。
 
-### 抖音下載
-- 命令：`python3 scripts/douyin_download.py <URL> --audio|--video|--list [--resolution 1080p] [--outdir <絕對路徑>]`
-- 輸出根來自 `config.json` 的 `output_dir`（或 `--outdir` 覆蓋）；臨時檔案寫入 `<輸出根>/tmp/`，最終檔案寫入 `<輸出根>/data/`。
-- 指令碼會標準化連結為 `/video/<ID>`，使用可見瀏覽器抓取 aweme detail，成功後自動關閉。未抓到/提示未登入時，執行 `python3 scripts/douyin_login.py` 再重試（狀態儲存在 `data/browser_state/douyin_profile/`）。
-- 若下載失敗：先閱讀 `抖音初始化.md`，按文件檢查登入狀態（用登入指令碼重新整理）、代理/網路、依賴是否缺失，然後重試。
-
 ### 為本地影片新增字幕
 
 **使用場景**：使用者已下載影片，需要新增中文字幕並燒錄到影片畫面。

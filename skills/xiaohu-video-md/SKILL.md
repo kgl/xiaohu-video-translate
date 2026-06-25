@@ -210,45 +210,6 @@ python3 scripts/transcribe_srt.py "<輸出根>/tmp/<audio>.mp3" --output "<輸�
 3) AI 讀取轉寫文本並生成 Markdown：
 - 讀取 `<輸出根>/tmp/<audio>.srt`（預設指令碼路線）或 `<audio>.mp3.txt`（whisper-cli 路線），去掉序號和時間戳行得到純文本，按“通用 Markdown 生成規則”產出（`<audio>` 即影片ID）。
 
-### 抖音影片處理
-
-**重要原則**：
-- **不要預先檢查**依賴和登入狀態，直接執行主流程
-- **遇到錯誤時再檢查**，這樣可以節省時間並提高效率
-- 信任環境配置，假設依賴和登入狀態正常
-- **輸出根目錄為必填**：需在本技能目錄 `config.json` 設定 `output_dir`（絕對路徑），或呼叫時使用 `--outdir <絕對路徑>`（命令列優先）。缺失/無效時指令碼會提示使用者輸入絕對路徑並寫回 `config.json`。根目錄下使用 `tmp/`、`data/`。
-- 抓取使用可見瀏覽器（非 headless）以獲取 aweme detail，指令碼會將連結標準化為 `https://www.douyin.com/video/<ID>`。
-
-**連結格式轉換**（指令碼自動處理）：短鏈需先跳轉取完整 URL；`modal_id` 取 ID 後拼 `/video/ID`；標準 `/video/<ID>` 可直接使用。
-
-**處理流程**：
-1) 下載音訊：
-```bash
-python3 scripts/douyin_download.py <抖音影片URL> --audio
-```
-輸出：`<輸出根>/tmp/<影片標題>-音訊.m4a`
-
-2) 轉換音訊格式：
-```bash
-ffmpeg -i "<輸出根>/tmp/<影片標題>-音訊.m4a" -acodec libmp3lame -q:a 2 "<輸出根>/tmp/<影片標題>-音訊.mp3"
-```
-
-3) Whisper 轉寫（預設走指令碼，自動下模型）：
-```bash
-python3 scripts/transcribe_srt.py "<輸出根>/tmp/<影片標題>-音訊.mp3" --output "<輸出根>/tmp/<影片標題>-音訊.srt" --language zh
-```
-（其他語言可改 `--language en/ja/...`；可選備份引擎 whisper-cli 見上方「轉寫引擎」）
-
-4) 生成 Markdown：
-   - 讀取 `<輸出根>/tmp/<影片標題>-音訊.srt`，去掉序號和時間戳行得到純文本，按“通用 Markdown 生成規則”產出（預設中文）。
-
-**錯誤處理**：
-- **步驟1失敗（下載音訊）**：
-  - 如果報錯 `ModuleNotFoundError: No module named 'patchright'`，讀取 `抖音初始化.md` 安裝依賴
-  - 如果報錯 `未檢測到瀏覽器登入狀態`，執行 `python3 scripts/douyin_login.py` 進行登入
-  - 其他錯誤 → 讀取 `抖音初始化.md` 檢視技術細節和解決方案
-- **其他步驟失敗** → 讀取 `抖音初始化.md` 檢視技術細節和解決方案
-
 ### 翻譯影片管線（完整流程）
 
 **觸發條件**：使用者說"翻譯影片""翻譯該影片""配字幕""加字幕"等——最終目標 = 輸出一個帶中文字幕的影片檔案（同時生成 Markdown 文件）。
@@ -257,7 +218,7 @@ python3 scripts/transcribe_srt.py "<輸出根>/tmp/<影片標題>-音訊.mp3" --
 原因：YouTube 自動字幕是滾動疊加格式（每條包含前一條文本），無法提取乾淨逐句文本+精確時間戳，導致燒錄後字幕不同步。Whisper word-level timestamps 是唯一可靠的時間源。
 
 **輸入判斷**：
-- URL → 先用 yt-dlp / douyin_download 下載**影片檔案**到 `<輸出根>/tmp/`（只下影片，不抓字幕）
+- URL → 先用 yt-dlp 下載**影片檔案**到 `<輸出根>/tmp/`（只下影片，不抓字幕）
 - 本地檔案路徑 → 直接使用
 
 **管線步驟**：
@@ -435,17 +396,15 @@ drawtext=text='<水印文字>':fontfile=${FONT}:fontsize=44:fontcolor=white:alph
 
 **所需依賴**：
 - 工具：`yt-dlp`、`ffmpeg`；`whisper-cpp`（可選備份轉寫引擎，不裝也能用）
-- Python 包：`mlx-whisper`（Apple 晶片首選）或 `faster-whisper`（通用首選）、`patchright`（抖音影片處理必需）
-- 指令碼：`scripts/transcribe_srt.py`、`scripts/vtt_to_text.sh`、`scripts/douyin_login.py`、`scripts/douyin_download.py`
+- Python 包：`mlx-whisper`（Apple 晶片首選）或 `faster-whisper`（通用首選）
+- 指令碼：`scripts/transcribe_srt.py`、`scripts/vtt_to_text.sh`
 - 模型：mlx-whisper / faster-whisper 首次執行自動從 HuggingFace 下載，無需手動準備；whisper-cpp 備份引擎需自行把 `ggml-large-v3-turbo.bin`、`ggml-medium.bin` 下到 `~/.cache/whisper-cpp/`
 
 **依賴檢查原則**：
-- 直接執行主流程，遇錯再查 `初始化.md` / `抖音初始化.md` 補依賴，預設假設環境已裝好
+- 直接執行主流程，遇錯再查 `初始化.md` 補依賴，預設假設環境已裝好
 
 **當遇到依賴相關錯誤時**：
-- 讀取相應的初始化文件並按指引自動安裝
-- 常規初始化：`初始化.md`
-- 抖音初始化：`抖音初始化.md`
+- 讀取 `初始化.md` 並按指引自動安裝
 - 安裝完成後返回主流程繼續執行使用者請求
 
 ## 臨時檔案處理
